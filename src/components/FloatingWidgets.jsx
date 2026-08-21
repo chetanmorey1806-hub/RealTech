@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { company } from '../data/site';
 import { KEYS, addToList, getItem, setItem } from '../lib/storage';
 import './widgets.css';
+import Icon, { WhatsAppIcon } from './Icon';
 
 const quickReplies = [
   { q: 'Course fees & duration', a: 'Fees start at ₹7,000 for Advanced Excel and go up to ₹55,000 for the AI programme. Every course page lists its exact fee, duration and EMI option. Which one are you looking at?' },
@@ -65,16 +66,14 @@ export default function FloatingWidgets() {
     <>
       <div className="floats">
         {showTop && (
-          <button className="float-btn top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" title="Back to top">↑</button>
+          <button className="float-btn top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" title="Back to top"><Icon name="arrow-up" size={20} /></button>
         )}
-        <Link to="/book-demo" className="float-btn demo" title="Book a free demo class" aria-label="Book a free demo class">🎓</Link>
+        <Link to="/book-demo" className="float-btn demo" title="Book a free demo class" aria-label="Book a free demo class"><Icon name="graduation-cap" size={22} /></Link>
         <button className={`float-btn chat ${open ? 'is-open' : ''}`} onClick={() => setOpen((o) => !o)} aria-label={open ? 'Close chat' : 'Open live chat'} title="Live chat">
-          {open ? '✕' : '💬'}
+          <Icon name={open ? "x" : "message-circle"} size={22} />
         </button>
         <a className="float-btn wa" href={waLink} target="_blank" rel="noreferrer noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden>
-            <path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96s-.47-.15-.67.15-.77.96-.94 1.16-.35.22-.64.07a8.2 8.2 0 0 1-2.44-1.5 9.1 9.1 0 0 1-1.68-2.09c-.18-.3 0-.47.13-.62s.3-.35.45-.52a2 2 0 0 0 .3-.5.55.55 0 0 0 0-.53c0-.15-.67-1.6-.92-2.2s-.48-.5-.67-.51h-.57a1.1 1.1 0 0 0-.79.37 3.32 3.32 0 0 0-1.04 2.47 5.77 5.77 0 0 0 1.21 3.06 13.2 13.2 0 0 0 5.06 4.47c.7.3 1.26.49 1.69.62a4.06 4.06 0 0 0 1.86.12 3.05 3.05 0 0 0 2-1.41 2.47 2.47 0 0 0 .17-1.41c-.07-.13-.27-.2-.57-.35zM12.04 2A9.94 9.94 0 0 0 2.1 11.94a9.83 9.83 0 0 0 1.33 4.96L2 22l5.23-1.37a9.92 9.92 0 0 0 4.8 1.22h.01A9.94 9.94 0 0 0 22 11.94 9.94 9.94 0 0 0 12.04 2zm5.8 15.74a8.24 8.24 0 0 1-5.8 2.4 8.25 8.25 0 0 1-4.2-1.15l-.3-.18-3.1.81.83-3.02-.2-.31a8.2 8.2 0 0 1-1.26-4.36 8.25 8.25 0 0 1 14.1-5.83 8.16 8.16 0 0 1 2.42 5.84 8.24 8.24 0 0 1-2.49 5.8z" />
-          </svg>
+          <WhatsAppIcon size={26} />
         </a>
       </div>
 
@@ -86,7 +85,7 @@ export default function FloatingWidgets() {
               <strong>Real-Tech Support</strong>
               <span className="chat-status">● Typically replies in a few minutes</span>
             </div>
-            <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Close chat">✕</button>
+            <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Close chat"><Icon name="x" size={17} /></button>
           </div>
 
           <div className="chat-body">

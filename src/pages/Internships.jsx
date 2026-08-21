@@ -3,6 +3,7 @@ import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
 import { CTA } from '../components/Cards';
 import { internships, internshipFeatures } from '../data/careers';
+import Icon from '../components/Icon';
 
 export default function Internships() {
   return (
@@ -27,7 +28,7 @@ export default function Internships() {
           <div className="grid g4">
             {internshipFeatures.map((f, i) => (
               <Reveal key={f.title} delay={i * 50} className="card">
-                <div className="card-icon" aria-hidden>{f.icon}</div>
+                <div className="card-icon" aria-hidden><Icon name={f.icon} size={24} /></div>
                 <h3>{f.title}</h3>
                 <p className="muted small">{f.text}</p>
               </Reveal>
@@ -47,14 +48,14 @@ export default function Internships() {
               <Reveal key={it.slug} delay={i * 60} className="card hoverable">
                 <Link to={`/internships/${it.slug}`} className="stretch">
                   <div className="course-top">
-                    <span className="course-icon" aria-hidden>{it.icon}</span>
+                    <span className="course-icon" aria-hidden><Icon name={it.icon} size={26} /></span>
                     <span className="chip">{it.seats} seats</span>
                   </div>
                   <h3>{it.title}</h3>
                   <p className="muted small">{it.summary}</p>
                   <ul className="course-meta">
-                    <li>⏱ {it.duration}</li>
-                    <li>📍 {it.mode}</li>
+                    <li><Icon name="clock" size={15} /> {it.duration}</li>
+                    <li><Icon name="map-pin" size={15} /> {it.mode}</li>
                   </ul>
                   <span className="text-link">Details &amp; apply →</span>
                 </Link>

@@ -5,11 +5,14 @@ import { serviceGroups } from '../data/services';
 import { techGroups } from '../data/technologies';
 import { courses, courseCategories, coursesByCategory } from '../data/courses';
 import { projects } from '../data/projects';
+import { allTech } from '../data/technologies';
 import { studentReviews, clientReviews } from '../data/testimonials';
-import Reveal from '../components/Reveal';
+import Reveal, { TypeCycle } from '../components/Reveal';
+import Carousel, { Marquee } from '../components/Carousel';
 import { CourseCard, ProjectCard, ReviewCard, StatBar, CTA, Stars } from '../components/Cards';
 import EnquiryForm from '../components/EnquiryForm';
 import './home.css';
+import Icon from '../components/Icon';
 
 const featuredCourses = ['full-stack-web-development', 'data-analytics', 'generative-ai', 'java-programming', 'software-testing', 'ui-ux-design-course'];
 
@@ -25,7 +28,7 @@ export default function Home() {
             <h1>
               We build the software.<br />
               We train the people who<br />
-              <span className="hl">build it next.</span>
+              <span className="hl"><TypeCycle words={['build it next.', 'ship it daily.', 'get hired for it.']} /></span>
             </h1>
             <p className="lead">
               Real-Tech is a Pune software company and IT training institute. The same engineers who
@@ -36,13 +39,16 @@ export default function Home() {
               <Link to="/services" className="btn ghost">Our Services</Link>
             </div>
             <ul className="hero-points">
-              <li>✅ 4200+ students trained</li>
-              <li>✅ 350+ projects delivered</li>
-              <li>✅ 92% placement rate</li>
+              <li><Icon name="check" size={15} /> 4200+ students trained</li>
+              <li><Icon name="check" size={15} /> 350+ projects delivered</li>
+              <li><Icon name="check" size={15} /> 92% placement rate</li>
             </ul>
           </div>
 
-          <Reveal className="hero-panel">
+          <Reveal className="hero-panel" variant="scale">
+            <div className="hero-badge" aria-hidden>
+              <Icon name="star" size={14} /> 4.8 · 600+ reviews
+            </div>
             <div className="hero-card">
               <img src={logo} alt="Real-Tech" className="hero-logo" width="110" height="110" />
               <h3>Free Demo Class</h3>
@@ -51,6 +57,26 @@ export default function Home() {
             </div>
           </Reveal>
         </div>
+      </section>
+
+      {/* ---------- TRUST STRIP ---------- */}
+      <section className="trust">
+        <div className="container">
+          <p className="trust-label">Products we have built and the teams running them</p>
+        </div>
+        <Marquee
+          items={projects.filter((p) => p.by === 'Company')}
+          speed={34}
+          renderItem={(p) => (
+            <Link to={`/projects/${p.slug}`} className="trust-chip" style={{ '--accent': p.accent }}>
+              <span className="trust-mark" aria-hidden>{p.title.charAt(0)}</span>
+              <span>
+                <strong>{p.title}</strong>
+                <em>{p.category}</em>
+              </span>
+            </Link>
+          )}
+        />
       </section>
 
       {/* ---------- INTRO ---------- */}
@@ -77,13 +103,13 @@ export default function Home() {
             </Reveal>
             <Reveal delay={120} className="intro-cards">
               {[
-                { icon: '💼', t: 'For businesses', d: 'Websites, ERP, CRM, mobile apps and the digital marketing to support them.', to: '/services' },
-                { icon: '🎓', t: 'For learners', d: '24 job-focused courses with projects, mock interviews and placement support.', to: '/training' },
-                { icon: '🧑‍💻', t: 'For interns', d: 'Seven internship tracks where you work on the real sprint board.', to: '/internships' },
-                { icon: '🏢', t: 'For companies', d: 'Corporate upskilling and college training built around your actual stack.', to: '/corporate-training' },
+                { icon: 'briefcase', t: 'For businesses', d: 'Websites, ERP, CRM, mobile apps and the digital marketing to support them.', to: '/services' },
+                { icon: 'graduation-cap', t: 'For learners', d: '24 job-focused courses with projects, mock interviews and placement support.', to: '/training' },
+                { icon: 'terminal-square', t: 'For interns', d: 'Seven internship tracks where you work on the real sprint board.', to: '/internships' },
+                { icon: 'building', t: 'For companies', d: 'Corporate upskilling and college training built around your actual stack.', to: '/corporate-training' },
               ].map((c) => (
                 <Link key={c.t} to={c.to} className="mini-card">
-                  <span aria-hidden>{c.icon}</span>
+                  <span className="mini-ico" aria-hidden><Icon name={c.icon} size={20} /></span>
                   <strong>{c.t}</strong>
                   <em>{c.d}</em>
                 </Link>
@@ -105,7 +131,7 @@ export default function Home() {
             {serviceGroups.map((s, i) => (
               <Reveal key={s.slug} delay={i * 70} className="card hoverable">
                 <Link to={`/services/${s.slug}`} className="stretch">
-                  <div className="card-icon" aria-hidden>{s.icon}</div>
+                  <div className="card-icon" aria-hidden><Icon name={s.icon} size={24} /></div>
                   <h3>{s.title}</h3>
                   <p className="muted small">{s.summary}</p>
                   <ul className="tick-list">
@@ -139,18 +165,21 @@ export default function Home() {
           <div className="cat-strip">
             {courseCategories.map((c) => (
               <Link key={c.title} to="/training" className="cat-pill">
-                <span aria-hidden>{c.icon}</span>
+                <Icon name={c.icon} size={20} />
                 <strong>{c.title}</strong>
                 <em>{coursesByCategory(c.title).length} courses</em>
               </Link>
             ))}
           </div>
 
-          <div className="grid g3" style={{ marginTop: 30 }}>
-            {featuredCourses.map((slug, i) => {
-              const c = courses.find((x) => x.slug === slug);
-              return <CourseCard key={slug} course={c} delay={i * 60} />;
-            })}
+          <div style={{ marginTop: 30 }}>
+            <Carousel
+              ariaLabel="Featured courses"
+              items={featuredCourses.map((slug) => courses.find((x) => x.slug === slug))}
+              perView={3}
+              autoplay={5200}
+              renderItem={(c) => <CourseCard course={c} />}
+            />
           </div>
           <div className="center" style={{ marginTop: 32 }}>
             <Link to="/training" className="btn">View all 24 courses</Link>
@@ -168,7 +197,7 @@ export default function Home() {
           <div className="grid g3">
             {whyUs.map((w, i) => (
               <Reveal key={w.title} delay={i * 60} className="card">
-                <div className="card-icon" aria-hidden>{w.icon}</div>
+                <div className="card-icon" aria-hidden><Icon name={w.icon} size={24} /></div>
                 <h3>{w.title}</h3>
                 <p className="muted small">{w.text}</p>
               </Reveal>
@@ -188,7 +217,7 @@ export default function Home() {
           <div className="grid g4">
             {techGroups.map((g, i) => (
               <Reveal key={g.title} delay={i * 70} className="card">
-                <div className="card-icon" aria-hidden>{g.icon}</div>
+                <div className="card-icon" aria-hidden><Icon name={g.icon} size={24} /></div>
                 <h3>{g.title}</h3>
                 <p className="muted small">{g.text}</p>
                 <div className="chips" style={{ marginTop: 14 }}>
@@ -196,6 +225,13 @@ export default function Home() {
                 </div>
               </Reveal>
             ))}
+          </div>
+          <div style={{ marginTop: 34 }}>
+            <Marquee
+              items={allTech}
+              speed={46}
+              renderItem={(t) => <span className="tech-pill">{t}</span>}
+            />
           </div>
           <div className="center" style={{ marginTop: 30 }}>
             <Link to="/technologies" className="btn ghost">See the full stack</Link>
@@ -222,9 +258,13 @@ export default function Home() {
             <h2>Work we can point at</h2>
             <p className="lead">Client products and student capstones — with the outcome numbers, not just screenshots.</p>
           </div>
-          <div className="grid g3">
-            {projects.slice(0, 6).map((p, i) => <ProjectCard key={p.slug} project={p} delay={i * 60} />)}
-          </div>
+          <Carousel
+            ariaLabel="Featured projects"
+            items={projects.slice(0, 8)}
+            perView={3}
+            autoplay={5800}
+            renderItem={(p) => <ProjectCard project={p} />}
+          />
           <div className="center" style={{ marginTop: 32 }}>
             <Link to="/projects" className="btn">Browse all projects</Link>
           </div>
@@ -239,17 +279,25 @@ export default function Home() {
             <h2>What our students say</h2>
             <p className="lead"><Stars value={5} /> 4.8 average across 600+ Google reviews</p>
           </div>
-          <div className="grid g3">
-            {studentReviews.slice(0, 6).map((r, i) => <ReviewCard key={r.name} r={r} delay={i * 60} />)}
-          </div>
+          <Carousel
+            ariaLabel="Student testimonials"
+            items={studentReviews}
+            perView={3}
+            autoplay={6400}
+            renderItem={(r) => <ReviewCard r={r} />}
+          />
 
           <div className="section-head center" style={{ marginTop: 64 }}>
             <span className="eyebrow">Client Testimonials</span>
             <h2>What our clients say</h2>
           </div>
-          <div className="grid g3">
-            {clientReviews.slice(0, 3).map((r, i) => <ReviewCard key={r.name} r={r} delay={i * 60} showCourse={false} />)}
-          </div>
+          <Carousel
+            ariaLabel="Client testimonials"
+            items={clientReviews}
+            perView={3}
+            autoplay={7000}
+            renderItem={(r) => <ReviewCard r={r} showCourse={false} />}
+          />
           <div className="center" style={{ marginTop: 32 }}>
             <Link to="/testimonials" className="btn ghost">Read all reviews &amp; success stories</Link>
           </div>
@@ -276,13 +324,13 @@ export default function Home() {
                 hours and someone will show you a live class.
               </p>
               <ul className="contact-lines">
-                <li><span aria-hidden>📍</span><div><strong>Pune Office</strong><em>{company.address.line1}<br />{company.address.line2}</em></div></li>
-                <li><span aria-hidden>📞</span><div><strong>Phone</strong><em><a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phone}</a> · <a href={`tel:${company.phone2.replace(/\s/g, '')}`}>{company.phone2}</a></em></div></li>
-                <li><span aria-hidden>✉️</span><div><strong>Email</strong><em><a href={`mailto:${company.email}`}>{company.email}</a></em></div></li>
-                <li><span aria-hidden>🕘</span><div><strong>Business Hours</strong><em>Mon–Fri 9:30 AM – 7:30 PM · Sat 10 AM – 6 PM</em></div></li>
+                <li><span className="ci" aria-hidden><Icon name="map-pin" size={18} /></span><div><strong>Pune Office</strong><em>{company.address.line1}<br />{company.address.line2}</em></div></li>
+                <li><span className="ci" aria-hidden><Icon name="phone" size={18} /></span><div><strong>Phone</strong><em><a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phone}</a> · <a href={`tel:${company.phone2.replace(/\s/g, '')}`}>{company.phone2}</a></em></div></li>
+                <li><span className="ci" aria-hidden><Icon name="mail" size={18} /></span><div><strong>Email</strong><em><a href={`mailto:${company.email}`}>{company.email}</a></em></div></li>
+                <li><span className="ci" aria-hidden><Icon name="clock" size={18} /></span><div><strong>Business Hours</strong><em>Mon–Fri 9:30 AM – 7:30 PM · Sat 10 AM – 6 PM</em></div></li>
               </ul>
               <div className="btn-row">
-                <a className="btn" href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noreferrer noopener">💬 WhatsApp Us</a>
+                <a className="btn" href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noreferrer noopener"><Icon name="message-circle" size={15} /> WhatsApp Us</a>
                 <Link to="/contact" className="btn ghost">Full contact page</Link>
               </div>
             </Reveal>

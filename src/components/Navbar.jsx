@@ -7,7 +7,9 @@ import { courseCategories, coursesByCategory } from '../data/courses';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../context/AuthContext';
 import SearchOverlay from './SearchOverlay';
+import ScrollProgress from './ScrollProgress';
 import './navbar.css';
+import Icon from './Icon';
 
 const simpleLinks = [
   { to: '/about', label: 'About' },
@@ -71,13 +73,14 @@ export default function Navbar() {
     <>
       <div className="topbar">
         <div className="container topbar-in">
-          <span>📞 <a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phone}</a></span>
-          <span className="hide-sm">✉️ <a href={`mailto:${company.email}`}>{company.email}</a></span>
-          <span className="topbar-right hide-sm">📍 Hinjawadi, Pune · Mon–Sat 9:30 AM – 7:30 PM</span>
+          <span><Icon name="phone" size={15} /> <a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phone}</a></span>
+          <span className="hide-sm"><Icon name="mail" size={15} /> <a href={`mailto:${company.email}`}>{company.email}</a></span>
+          <span className="topbar-right hide-sm"><Icon name="map-pin" size={15} /> Hinjawadi, Pune · Mon–Sat 9:30 AM – 7:30 PM</span>
         </div>
       </div>
 
       <header className={`nav ${scrolled ? 'is-scrolled' : ''}`} ref={navRef}>
+        <ScrollProgress />
         <div className="container nav-in">
           <Link to="/" className="brand" aria-label="Real-Tech home">
             <img src={logo} alt="Real-Tech logo" width="46" height="46" />
@@ -93,14 +96,14 @@ export default function Navbar() {
               onClick={() => toggleMega('services')}
               aria-expanded={mega === 'services'}
             >
-              Services <span className="caret" aria-hidden>▾</span>
+              Services <Icon name="chevron-down" size={14} className="caret" />
             </button>
             <button
               className={`nav-btn ${mega === 'training' ? 'active' : ''} ${pathname.startsWith('/training') ? 'current' : ''}`}
               onClick={() => toggleMega('training')}
               aria-expanded={mega === 'training'}
             >
-              Training <span className="caret" aria-hidden>▾</span>
+              Training <Icon name="chevron-down" size={14} className="caret" />
             </button>
             {simpleLinks.slice(0, 5).map((l) => (
               <NavLink key={l.to} to={l.to} className={({ isActive }) => `nav-btn ${isActive ? 'current' : ''}`}>
@@ -112,14 +115,14 @@ export default function Navbar() {
               onClick={() => toggleMega('more')}
               aria-expanded={mega === 'more'}
             >
-              More <span className="caret" aria-hidden>▾</span>
+              More <Icon name="chevron-down" size={14} className="caret" />
             </button>
           </nav>
 
           <div className="nav-actions">
-            <button className="icon-btn" onClick={() => setSearch(true)} aria-label="Search the site" title="Search (press /)">🔍</button>
+            <button className="icon-btn" onClick={() => setSearch(true)} aria-label="Search the site" title="Search (press /)"><Icon name="search" size={18} /></button>
             <button className="icon-btn" onClick={toggle} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`} title="Toggle theme">
-              {theme === 'light' ? '🌙' : '☀️'}
+              <Icon name={theme === 'light' ? 'moon' : 'sun'} size={18} />
             </button>
             <Link to={user ? (user.role === 'admin' ? '/admin' : '/student/dashboard') : '/student/login'} className="btn ghost sm hide-md">
               {user ? user.name.split(' ')[0] : 'Student Login'}
@@ -138,7 +141,7 @@ export default function Navbar() {
               {serviceGroups.map((g) => (
                 <div key={g.slug} className="mega-col">
                   <Link to={`/services/${g.slug}`} className="mega-head">
-                    <span aria-hidden>{g.icon}</span> {g.title}
+                    <Icon name={g.icon} size={20} /> {g.title}
                   </Link>
                   <ul>
                     {g.items.slice(0, 7).map((i) => (
@@ -161,7 +164,7 @@ export default function Navbar() {
             <div className="container mega-grid">
               {courseCategories.map((c) => (
                 <div key={c.title} className="mega-col">
-                  <Link to="/training" className="mega-head"><span aria-hidden>{c.icon}</span> {c.title}</Link>
+                  <Link to="/training" className="mega-head"><Icon name={c.icon} size={20} /> {c.title}</Link>
                   <ul>
                     {coursesByCategory(c.title).map((course) => (
                       <li key={course.slug}><Link to={`/training/${course.slug}`}>{course.name}</Link></li>
@@ -247,7 +250,7 @@ function MobileGroup({ title, links, top }) {
   return (
     <div className="drawer-group">
       <button className="drawer-link group" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-        {title} <span aria-hidden>{open ? '−' : '+'}</span>
+        {title} <Icon name={open ? "minus" : "plus"} size={16} />
       </button>
       {open && (
         <div className="drawer-sub">

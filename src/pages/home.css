@@ -46,3 +46,50 @@
   .cat-strip{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:560px){.intro-cards{grid-template-columns:1fr}.cat-strip{grid-template-columns:1fr}}
+
+/* ---------- hero extras ---------- */
+.hero-panel{position:relative}
+.hero-badge{
+  position:absolute;top:-14px;left:-14px;z-index:3;display:flex;align-items:center;gap:6px;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.45rem .85rem;
+  font-family:var(--head);font-weight:700;font-size:.78rem;box-shadow:var(--shadow);
+  animation:floatY 4.5s ease-in-out infinite;
+}
+.hero-badge .icon{color:#f5a623;fill:#f5a623}
+.hero-logo{animation:floatY 6s ease-in-out infinite}
+
+/* ---------- trust strip ---------- */
+.trust{padding:30px 0 34px;background:var(--bg);border-bottom:1px solid var(--line)}
+.trust-label{
+  text-align:center;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);font-weight:700;font-family:var(--head);margin-bottom:20px;
+}
+.trust-chip{
+  display:flex;align-items:center;gap:11px;padding:.65rem 1.05rem;border-radius:14px;
+  border:1px solid var(--line);background:var(--card);transition:.2s;white-space:nowrap;
+}
+.trust-chip:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:var(--shadow)}
+.trust-mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;
+  background:var(--accent);color:#fff;font-family:var(--head);font-weight:800;font-size:1rem;
+}
+.trust-chip strong{display:block;font-family:var(--head);font-size:.88rem}
+.trust-chip em{font-style:normal;font-size:.74rem;color:var(--muted)}
+
+/* ---------- technology rail ---------- */
+.tech-pill{
+  display:inline-block;padding:.55rem 1.1rem;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);font-family:var(--head);font-weight:600;font-size:.85rem;color:var(--ink-2);
+  transition:.18s;white-space:nowrap;
+}
+.tech-pill:hover{border-color:var(--brand);color:var(--brand)}
+
+@media (max-width:640px){
+  .hero-badge{top:-10px;left:0;font-size:.72rem}
+}
+
+.mini-ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:var(--brand-100);color:var(--brand);margin-bottom:4px;transition:.2s;
+}
+.mini-card:hover .mini-ico{background:var(--brand);color:#fff;transform:translateY(-2px)}

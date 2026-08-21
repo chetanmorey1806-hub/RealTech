@@ -6,16 +6,17 @@ import Reveal from '../../components/Reveal';
 import { courses } from '../../data/courses';
 import { jobs, internships } from '../../data/careers';
 import '../student/portal.css';
+import Icon from '../../components/Icon';
 
 const nav = [
-  { to: '', label: 'Overview', icon: '📊', end: true },
-  { to: 'leads', label: 'Lead Management', icon: '🎯' },
-  { to: 'demos', label: 'Demo Bookings', icon: '🎓' },
-  { to: 'applications', label: 'Job Applications', icon: '💼' },
-  { to: 'internships', label: 'Internship Applications', icon: '🧑‍💻' },
-  { to: 'students', label: 'Registered Students', icon: '👥' },
-  { to: 'submissions', label: 'Project Submissions', icon: '🚀' },
-  { to: 'notifications', label: 'Email Notifications', icon: '✉️' },
+  { to: '', label: 'Overview', icon: 'bar-chart', end: true },
+  { to: 'leads', label: 'Lead Management', icon: 'target' },
+  { to: 'demos', label: 'Demo Bookings', icon: 'graduation-cap' },
+  { to: 'applications', label: 'Job Applications', icon: 'briefcase' },
+  { to: 'internships', label: 'Internship Applications', icon: 'terminal-square' },
+  { to: 'students', label: 'Registered Students', icon: 'users' },
+  { to: 'submissions', label: 'Project Submissions', icon: 'rocket' },
+  { to: 'notifications', label: 'Email Notifications', icon: 'mail' },
 ];
 
 export default function AdminDashboard() {
@@ -35,13 +36,13 @@ export default function AdminDashboard() {
           {nav.map((n) => (
             <li key={n.label}>
               <NavLink to={n.to} end={n.end} className={({ isActive }) => (isActive ? 'active' : '')}>
-                <span aria-hidden>{n.icon}</span> {n.label}
+                <Icon name={n.icon} size={20} /> {n.label}
               </NavLink>
             </li>
           ))}
           <li>
             <a href="#logout" onClick={(e) => { e.preventDefault(); logout(); navigate('/'); }}>
-              <span aria-hidden>🚪</span> Log out
+              <Icon name="log-out" size={18} /> Log out
             </a>
           </li>
         </ul>
@@ -114,7 +115,7 @@ function Overview() {
           .slice(0, 8)
           .map((x) => (
             <div className="mat-row" key={x.id}>
-              <span className="mat-icon" aria-hidden>{x.kind === 'job' ? '💼' : x.kind === 'internship' ? '🧑‍💻' : x.type === 'demo' ? '🎓' : '🎯'}</span>
+              <span className="mat-icon" aria-hidden><Icon name={x.kind === 'job' ? 'briefcase' : x.kind === 'internship' ? 'terminal-square' : x.type === 'demo' ? 'graduation-cap' : 'target'} size={18} /></span>
               <div className="mat-body">
                 <strong>{x.name}</strong>
                 <em>{x.role || x.interest || x.message || 'General enquiry'} · {formatDate(x.createdAt)}</em>
@@ -357,12 +358,12 @@ function Notifications() {
   const apps = getList(KEYS.applications);
 
   const templates = [
-    { icon: '🎯', to: 'Enquiry submitters', subject: 'Thanks for your enquiry — Real-Tech Pune', count: leads.length, when: 'Immediately on submission' },
-    { icon: '🎓', to: 'Demo bookings', subject: 'Your free demo class is confirmed', count: demos.length, when: 'Within 4 working hours' },
-    { icon: '💼', to: 'Job applicants', subject: 'We received your application', count: apps.length, when: 'Immediately on submission' },
-    { icon: '📝', to: 'Enrolled students', subject: 'Assignment due in 48 hours', count: getList(KEYS.users).length, when: 'Two days before due date' },
-    { icon: '📜', to: 'Course completers', subject: 'Your certificate is ready to download', count: 0, when: 'On certificate issue' },
-    { icon: '💰', to: 'Fee instalment due', subject: 'Reminder: instalment due this week', count: 0, when: '5 days before due date' },
+    { icon: 'target', to: 'Enquiry submitters', subject: 'Thanks for your enquiry — Real-Tech Pune', count: leads.length, when: 'Immediately on submission' },
+    { icon: 'graduation-cap', to: 'Demo bookings', subject: 'Your free demo class is confirmed', count: demos.length, when: 'Within 4 working hours' },
+    { icon: 'briefcase', to: 'Job applicants', subject: 'We received your application', count: apps.length, when: 'Immediately on submission' },
+    { icon: 'file-text', to: 'Enrolled students', subject: 'Assignment due in 48 hours', count: getList(KEYS.users).length, when: 'Two days before due date' },
+    { icon: 'award', to: 'Course completers', subject: 'Your certificate is ready to download', count: 0, when: 'On certificate issue' },
+    { icon: 'rupee', to: 'Fee instalment due', subject: 'Reminder: instalment due this week', count: 0, when: '5 days before due date' },
   ];
 
   return (
@@ -372,7 +373,7 @@ function Notifications() {
         {templates.map((t, i) => (
           <Reveal key={t.subject} delay={(i % 2) * 60} className="card">
             <div className="mat-row" style={{ borderBottom: 0, padding: 0 }}>
-              <span className="mat-icon" aria-hidden>{t.icon}</span>
+              <span className="mat-icon" aria-hidden><Icon name={t.icon} size={18} /></span>
               <div className="mat-body">
                 <strong>{t.subject}</strong>
                 <em>To: {t.to} · {t.when}</em>

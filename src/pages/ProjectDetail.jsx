@@ -3,6 +3,7 @@ import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
 import { CTA, ProjectCard } from '../components/Cards';
 import { getProject, projects } from '../data/projects';
+import Icon from '../components/Icon';
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -42,7 +43,7 @@ export default function ProjectDetail() {
               <div className="grid g3" style={{ marginTop: 18 }}>
                 {project.outcome.map((o, i) => (
                   <Reveal key={o} delay={i * 60} className="card">
-                    <p className="muted small" style={{ margin: 0 }}>📈 {o}</p>
+                    <p className="muted small" style={{ margin: 0 }}><Icon name="trending-up" size={15} /> {o}</p>
                   </Reveal>
                 ))}
               </div>

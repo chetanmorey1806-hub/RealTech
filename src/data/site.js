@@ -22,11 +22,11 @@ export const company = {
     ['Sunday', 'Closed (online support available)'],
   ],
   social: [
-    { label: 'LinkedIn', url: 'https://linkedin.com', icon: 'in' },
-    { label: 'Instagram', url: 'https://instagram.com', icon: 'ig' },
-    { label: 'Facebook', url: 'https://facebook.com', icon: 'fb' },
-    { label: 'YouTube', url: 'https://youtube.com', icon: 'yt' },
-    { label: 'GitHub', url: 'https://github.com', icon: 'gh' },
+    { label: 'LinkedIn', url: 'https://linkedin.com', icon: 'linkedin' },
+    { label: 'Instagram', url: 'https://instagram.com', icon: 'instagram' },
+    { label: 'Facebook', url: 'https://facebook.com', icon: 'facebook' },
+    { label: 'YouTube', url: 'https://youtube.com', icon: 'youtube' },
+    { label: 'GitHub', url: 'https://github.com', icon: 'github' },
   ],
 };
 
@@ -41,32 +41,32 @@ export const stats = [
 
 export const whyUs = [
   {
-    icon: '🏗️',
+    icon: 'hard-hat',
     title: 'Real projects, not demos',
     text: 'Every service and every course is built on the same codebase standards we ship to paying clients.',
   },
   {
-    icon: '👨‍🏫',
+    icon: 'users',
     title: 'Trainers who still build',
     text: 'Our trainers are working engineers from the delivery team — they teach what production actually looks like.',
   },
   {
-    icon: '🎯',
+    icon: 'target',
     title: 'Placement-first curriculum',
     text: 'Resume, GitHub, LinkedIn, mock interviews and job assistance are part of the course, not an add-on.',
   },
   {
-    icon: '⚡',
+    icon: 'zap',
     title: 'Fast, transparent delivery',
     text: 'Fixed milestones, weekly demos, and a staging link from week one. No black-box development.',
   },
   {
-    icon: '🔐',
+    icon: 'shield-check',
     title: 'Ownership stays with you',
     text: 'Source code, repositories, domains and credentials are handed over in full at project close.',
   },
   {
-    icon: '🤝',
+    icon: 'handshake',
     title: 'Support after go-live',
     text: 'Three months of free support on every project and lifetime access to course material for students.',
   },

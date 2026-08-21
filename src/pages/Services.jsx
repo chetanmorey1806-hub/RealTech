@@ -5,6 +5,7 @@ import { CTA } from '../components/Cards';
 import EnquiryForm from '../components/EnquiryForm';
 import { serviceGroups, processSteps } from '../data/services';
 import { techGroups } from '../data/technologies';
+import Icon from '../components/Icon';
 
 export default function Services() {
   return (
@@ -26,7 +27,7 @@ export default function Services() {
             {serviceGroups.map((s, i) => (
               <Reveal key={s.slug} delay={i * 60} className="card hoverable">
                 <Link to={`/services/${s.slug}`} className="stretch">
-                  <div className="card-icon" aria-hidden>{s.icon}</div>
+                  <div className="card-icon" aria-hidden><Icon name={s.icon} size={24} /></div>
                   <h3>{s.title}</h3>
                   <p className="muted small">{s.summary}</p>
                   <ul className="tick-list">{s.items.map((x) => <li key={x.name}>{x.name}</li>)}</ul>
@@ -66,7 +67,7 @@ export default function Services() {
           <div className="grid g4">
             {techGroups.map((g, i) => (
               <Reveal key={g.title} delay={i * 60} className="card">
-                <div className="card-icon" aria-hidden>{g.icon}</div>
+                <div className="card-icon" aria-hidden><Icon name={g.icon} size={24} /></div>
                 <h3>{g.title}</h3>
                 <div className="chips" style={{ marginTop: 12 }}>
                   {g.items.map((t) => <span key={t.name} className="chip">{t.name}</span>)}

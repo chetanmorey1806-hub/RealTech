@@ -1,7 +1,7 @@
 export const serviceGroups = [
   {
     slug: 'website-development',
-    icon: '🌐',
+    icon: 'globe',
     title: 'Website Development',
     summary:
       'Fast, SEO-ready websites — from a five-page brochure site to a full multi-vendor storefront.',
@@ -26,7 +26,7 @@ export const serviceGroups = [
   },
   {
     slug: 'software-development',
-    icon: '🧩',
+    icon: 'puzzle',
     title: 'Software Development',
     summary:
       'Business systems that replace spreadsheets — ERP, CRM, HRMS, billing and custom platforms.',
@@ -52,7 +52,7 @@ export const serviceGroups = [
   },
   {
     slug: 'mobile-app-development',
-    icon: '📱',
+    icon: 'smartphone',
     title: 'Mobile App Development',
     summary:
       'Android, iOS and cross-platform apps with clean UI, offline support and push notifications.',
@@ -75,7 +75,7 @@ export const serviceGroups = [
   },
   {
     slug: 'ui-ux-design',
-    icon: '🎨',
+    icon: 'palette',
     title: 'UI/UX Design',
     summary:
       'Interfaces people understand at a glance — research, wireframes, prototypes and design systems.',
@@ -98,7 +98,7 @@ export const serviceGroups = [
   },
   {
     slug: 'digital-services',
-    icon: '📈',
+    icon: 'trending-up',
     title: 'Digital Services',
     summary:
       'Getting the site you paid for in front of the people who should see it.',

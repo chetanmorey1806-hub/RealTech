@@ -4,6 +4,7 @@ import Reveal from '../components/Reveal';
 import { CTA } from '../components/Cards';
 import { getPost, posts } from '../data/blog';
 import { formatDate } from '../lib/storage';
+import { WhatsAppIcon } from '../components/Icon';
 
 export default function BlogPost() {
   const { slug } = useParams();
@@ -50,7 +51,7 @@ export default function BlogPost() {
                 </div>
                 <div className="share">
                   <button className="icon-btn" onClick={() => share('linkedin')} aria-label="Share on LinkedIn" title="Share on LinkedIn">in</button>
-                  <button className="icon-btn" onClick={() => share('whatsapp')} aria-label="Share on WhatsApp" title="Share on WhatsApp">💬</button>
+                  <button className="icon-btn" onClick={() => share('whatsapp')} aria-label="Share on WhatsApp" title="Share on WhatsApp"><WhatsAppIcon size={15} /></button>
                   <button className="icon-btn" onClick={() => share('x')} aria-label="Share on X" title="Share on X">𝕏</button>
                 </div>
               </div>

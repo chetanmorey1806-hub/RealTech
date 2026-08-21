@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { KEYS, addToList } from '../lib/storage';
+import Icon from './Icon';
 
 const blank = { name: '', email: '', phone: '', qualification: '', college: '', experience: 'Fresher', duration: '', linkedin: '', portfolio: '', cover: '', resumeName: '' };
 
@@ -52,7 +53,7 @@ export default function ApplicationForm({ kind = 'job', role, durations }) {
   if (sent) {
     return (
       <div className="card center">
-        <div style={{ fontSize: '2.6rem', lineHeight: 1 }}>📨</div>
+        <div className="success-pop" aria-hidden><Icon name="send" size={38} /></div>
         <h3 style={{ marginTop: 12 }}>Application received</h3>
         <p className="muted">
           Thanks {form.name.split(' ')[0]} — your application for <strong>{role}</strong> is in.

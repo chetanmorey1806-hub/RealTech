@@ -4,6 +4,7 @@ import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
 import { CTA } from '../components/Cards';
 import { courses } from '../data/courses';
+import Icon from '../components/Icon';
 
 /* Demo registry. In production this would be a lookup against the institute ERP. */
 const registry = {
@@ -75,7 +76,7 @@ export default function VerifyCertificate() {
 
           {result?.ok && (
             <Reveal className="card cert-card" style={{ marginTop: 26 }}>
-              <div className="cert-badge">✅ Verified</div>
+              <div className="cert-badge"><Icon name="check" size={15} /> Verified</div>
               <h2 style={{ marginTop: 14 }}>This certificate is genuine</h2>
               <p className="muted small">Issued by Real-Tech, Hinjawadi, Pune and recorded in our registry.</p>
               <div className="table-wrap" style={{ marginTop: 20 }}>
@@ -100,7 +101,7 @@ export default function VerifyCertificate() {
 
           {result && !result.ok && (
             <Reveal className="card" style={{ marginTop: 26, borderColor: '#e57373' }}>
-              <div className="cert-badge bad">✕ Not found</div>
+              <div className="cert-badge bad"><Icon name="x" size={16} /> Not found</div>
               <h2 style={{ marginTop: 14 }}>No record for “{result.id}”</h2>
               <p className="muted">
                 We could not find that number in our registry. Check for typing errors — the number is printed
@@ -123,15 +124,15 @@ export default function VerifyCertificate() {
           </div>
           <div className="grid g3">
             {[
-              { icon: '📜', t: 'Earned, not attended', d: 'Issued only after project submission and the final assessment. Attendance alone does not qualify.' },
-              { icon: '🔍', t: 'Publicly verifiable', d: 'Every certificate carries a QR code and a number anyone can check on this page.' },
-              { icon: '🧑‍💻', t: 'Two certificates', d: 'Course completion plus a separate internship certificate for the project phase.' },
-              { icon: '🔗', t: 'LinkedIn ready', d: 'Add it directly to the licences and certifications section of your profile.' },
-              { icon: '🏢', t: 'Recognised locally', d: 'Accepted by our 180+ hiring partners across Pune, Mumbai and Bengaluru.' },
-              { icon: '♾️', t: 'Permanent record', d: 'Certificates stay in the registry indefinitely — reprints are available on request.' },
+              { icon: 'award', t: 'Earned, not attended', d: 'Issued only after project submission and the final assessment. Attendance alone does not qualify.' },
+              { icon: 'search', t: 'Publicly verifiable', d: 'Every certificate carries a QR code and a number anyone can check on this page.' },
+              { icon: 'terminal-square', t: 'Two certificates', d: 'Course completion plus a separate internship certificate for the project phase.' },
+              { icon: 'link', t: 'LinkedIn ready', d: 'Add it directly to the licences and certifications section of your profile.' },
+              { icon: 'building', t: 'Recognised locally', d: 'Accepted by our 180+ hiring partners across Pune, Mumbai and Bengaluru.' },
+              { icon: 'infinity', t: 'Permanent record', d: 'Certificates stay in the registry indefinitely — reprints are available on request.' },
             ].map((x, i) => (
               <Reveal key={x.t} delay={i * 50} className="card">
-                <div className="card-icon" aria-hidden>{x.icon}</div>
+                <div className="card-icon" aria-hidden><Icon name={x.icon} size={24} /></div>
                 <h3>{x.t}</h3>
                 <p className="muted small">{x.d}</p>
               </Reveal>

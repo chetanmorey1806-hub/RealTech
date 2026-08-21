@@ -4,6 +4,7 @@ import Reveal from '../components/Reveal';
 import { CTA } from '../components/Cards';
 import { jobs, perks } from '../data/careers';
 import { formatDate } from '../lib/storage';
+import Icon from '../components/Icon';
 
 export default function Careers() {
   return (
@@ -64,7 +65,7 @@ export default function Careers() {
           <div className="grid g3">
             {perks.map((p, i) => (
               <Reveal key={p.title} delay={i * 60} className="card">
-                <div className="card-icon" aria-hidden>{p.icon}</div>
+                <div className="card-icon" aria-hidden><Icon name={p.icon} size={24} /></div>
                 <h3>{p.title}</h3>
                 <p className="muted small">{p.text}</p>
               </Reveal>

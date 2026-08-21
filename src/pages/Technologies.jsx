@@ -4,6 +4,8 @@ import Reveal from '../components/Reveal';
 import { CTA } from '../components/Cards';
 import { techGroups } from '../data/technologies';
 import { courses } from '../data/courses';
+import Icon from '../components/Icon';
+import { Marquee } from '../components/Carousel';
 
 /* Courses that teach a given technology, matched loosely by name. */
 const relatedCourses = (tech) =>
@@ -32,11 +34,18 @@ export default function Technologies() {
         <section key={group.title} className={`section ${gi % 2 ? 'alt' : ''}`}>
           <div className="container">
             <div className="section-head">
-              <span className="eyebrow">{group.icon} {group.title}</span>
+              <span className="eyebrow"><Icon name={group.icon} size={14} /> {group.title}</span>
               <h2>{group.title}</h2>
               <p className="lead">{group.text}</p>
             </div>
-            <div className="grid g-auto">
+            <Marquee
+              items={group.items}
+              speed={38 + gi * 6}
+              reverse={gi % 2 === 1}
+              className="tech-rail"
+              renderItem={(t) => <span className="tech-pill">{t.name}</span>}
+            />
+            <div className="grid g-auto" style={{ marginTop: 26 }}>
               {group.items.map((t, i) => {
                 const rel = relatedCourses(t.name);
                 return (
@@ -66,12 +75,12 @@ export default function Technologies() {
           </div>
           <div className="grid g3">
             {[
-              { icon: '📐', t: 'Fit before fashion', d: 'A five-page site does not need a framework. We say so, even when the bigger build would earn us more.' },
-              { icon: '🧰', t: 'Boring where it counts', d: 'Payments, auth and data go on proven, well-documented tooling. Experiments stay in side projects.' },
-              { icon: '🔄', t: 'Maintainable by others', d: 'You should be able to hire a developer in Pune who can pick up your codebase. That rules out some exotic choices.' },
+              { icon: 'ruler', t: 'Fit before fashion', d: 'A five-page site does not need a framework. We say so, even when the bigger build would earn us more.' },
+              { icon: 'package', t: 'Boring where it counts', d: 'Payments, auth and data go on proven, well-documented tooling. Experiments stay in side projects.' },
+              { icon: 'workflow', t: 'Maintainable by others', d: 'You should be able to hire a developer in Pune who can pick up your codebase. That rules out some exotic choices.' },
             ].map((x, i) => (
               <Reveal key={x.t} delay={i * 60} className="card">
-                <div className="card-icon" aria-hidden>{x.icon}</div>
+                <div className="card-icon" aria-hidden><Icon name={x.icon} size={24} /></div>
                 <h3>{x.t}</h3>
                 <p className="muted small">{x.d}</p>
               </Reveal>

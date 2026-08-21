@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
 import { ProjectCard, CTA } from '../components/Cards';
 import { projects, projectCategories } from '../data/projects';
+import Carousel from '../components/Carousel';
 
 export default function Projects() {
   const [cat, setCat] = useState('All');
@@ -26,7 +27,23 @@ export default function Projects() {
         </>}
       />
 
-      <section className="section">
+      <section className="section tight">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Featured work</span>
+            <h2>Recent case studies</h2>
+          </div>
+          <Carousel
+            ariaLabel="Featured projects"
+            items={projects.filter((p) => p.by === 'Company')}
+            perView={3}
+            autoplay={5600}
+            renderItem={(p) => <ProjectCard project={p} />}
+          />
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 12 }}>
         <div className="container">
           <div className="filter-bar">
             <div className="filter-pills">

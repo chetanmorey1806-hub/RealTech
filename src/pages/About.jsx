@@ -3,6 +3,8 @@ import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
 import { StatBar, CTA } from '../components/Cards';
 import { company, stats, values, milestones, team, achievements, whyUs } from '../data/site';
+import Icon from '../components/Icon';
+import Carousel from '../components/Carousel';
 
 export default function About() {
   return (
@@ -86,7 +88,7 @@ export default function About() {
         <div className="container">
           <div className="grid g2" style={{ marginBottom: 44 }}>
             <Reveal className="card">
-              <div className="card-icon" aria-hidden>🎯</div>
+              <div className="card-icon" aria-hidden><Icon name="target" size={24} /></div>
               <h3>Our Mission</h3>
               <p className="muted">
                 To make good software affordable for Indian businesses, and a real technology career
@@ -94,7 +96,7 @@ export default function About() {
               </p>
             </Reveal>
             <Reveal delay={100} className="card">
-              <div className="card-icon" aria-hidden>🔭</div>
+              <div className="card-icon" aria-hidden><Icon name="compass" size={24} /></div>
               <h3>Our Vision</h3>
               <p className="muted">
                 To be the company Pune businesses call first for software, and the institute Pune students
@@ -126,16 +128,21 @@ export default function About() {
             <h2>The people you will actually work with</h2>
             <p className="lead">No account managers between you and the engineer building your product.</p>
           </div>
-          <div className="grid g3">
-            {team.map((t, i) => (
-              <Reveal key={t.name} delay={i * 60} className="card team-card">
+          <Carousel
+            ariaLabel="Our team"
+            items={team}
+            perView={4}
+            perViewMd={2}
+            autoplay={5000}
+            renderItem={(t) => (
+              <div className="card team-card">
                 <span className="avatar big" aria-hidden>{t.initials}</span>
                 <h3>{t.name}</h3>
                 <p className="brand-text-color">{t.role}</p>
                 <p className="muted small">{t.exp}</p>
-              </Reveal>
-            ))}
-          </div>
+              </div>
+            )}
+          />
         </div>
       </section>
 
@@ -150,7 +157,7 @@ export default function About() {
           <div className="grid g2" style={{ marginTop: 34 }}>
             {achievements.map((a, i) => (
               <Reveal key={a} delay={i * 50} className="card ach-card">
-                <span aria-hidden>🏆</span>
+                <Icon name="trophy" size={20} className="ach-ico" />
                 <p className="muted small" style={{ margin: 0 }}>{a}</p>
               </Reveal>
             ))}
@@ -168,7 +175,7 @@ export default function About() {
           <div className="grid g3">
             {whyUs.map((w, i) => (
               <Reveal key={w.title} delay={i * 60} className="card">
-                <div className="card-icon" aria-hidden>{w.icon}</div>
+                <div className="card-icon" aria-hidden><Icon name={w.icon} size={24} /></div>
                 <h3>{w.title}</h3>
                 <p className="muted small">{w.text}</p>
               </Reveal>

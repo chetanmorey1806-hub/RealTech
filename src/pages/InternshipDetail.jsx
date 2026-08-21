@@ -4,6 +4,7 @@ import Reveal from '../components/Reveal';
 import { CTA } from '../components/Cards';
 import ApplicationForm from '../components/ApplicationForm';
 import { getInternship, internships, internshipFeatures } from '../data/careers';
+import Icon from '../components/Icon';
 
 export default function InternshipDetail() {
   const { slug } = useParams();
@@ -13,7 +14,7 @@ export default function InternshipDetail() {
   return (
     <>
       <PageHeader
-        eyebrow={`${it.icon} Internship`}
+        eyebrow="Internship Programme"
         title={it.title}
         subtitle={it.summary}
         crumbs={[{ label: 'Internships', to: '/internships' }, { label: it.title }]}
@@ -54,7 +55,7 @@ export default function InternshipDetail() {
               <div className="grid g2" style={{ marginTop: 30 }}>
                 {internshipFeatures.slice(0, 4).map((f, i) => (
                   <Reveal key={f.title} delay={i * 60} className="card">
-                    <div className="card-icon" aria-hidden>{f.icon}</div>
+                    <div className="card-icon" aria-hidden><Icon name={f.icon} size={24} /></div>
                     <h3>{f.title}</h3>
                     <p className="muted small">{f.text}</p>
                   </Reveal>
@@ -77,7 +78,7 @@ export default function InternshipDetail() {
                   {internships.map((x) => (
                     <li key={x.slug}>
                       <Link to={`/internships/${x.slug}`} className={x.slug === slug ? 'current' : ''}>
-                        <span aria-hidden>{x.icon}</span> {x.title}
+                        <Icon name={x.icon} size={20} /> {x.title}
                       </Link>
                     </li>
                   ))}

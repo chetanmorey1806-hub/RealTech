@@ -6,6 +6,8 @@ import { CTA, CourseCard, Stars } from '../components/Cards';
 import EnquiryForm from '../components/EnquiryForm';
 import { getCourse, courses, commonCourse, trainers } from '../data/courses';
 import { studentReviews } from '../data/testimonials';
+import Icon from '../components/Icon';
+import Carousel from '../components/Carousel';
 
 const sections = [
   ['overview', 'Overview'],
@@ -32,7 +34,7 @@ export default function CourseDetail() {
   return (
     <>
       <PageHeader
-        eyebrow={`${course.icon} ${course.category}`}
+        eyebrow={course.category}
         title={course.name}
         subtitle={course.tagline}
         crumbs={[{ label: 'Training', to: '/training' }, { label: course.name }]}
@@ -277,7 +279,7 @@ export default function CourseDetail() {
                   style={{ marginTop: 10 }}
                   href={`https://wa.me/919876543210?text=${encodeURIComponent(`Hi Real-Tech, I want details about the ${course.name} course.`)}`}
                   target="_blank" rel="noreferrer noopener"
-                >💬 WhatsApp us</a>
+                ><Icon name="message-circle" size={15} /> WhatsApp us</a>
               </div>
 
               {related.length > 0 && (
@@ -285,7 +287,7 @@ export default function CourseDetail() {
                   <h3>Related courses</h3>
                   <ul className="side-list">
                     {related.map((c) => (
-                      <li key={c.slug}><Link to={`/training/${c.slug}`}><span aria-hidden>{c.icon}</span> {c.name}</Link></li>
+                      <li key={c.slug}><Link to={`/training/${c.slug}`}><Icon name={c.icon} size={20} /> {c.name}</Link></li>
                     ))}
                   </ul>
                 </div>
@@ -302,9 +304,13 @@ export default function CourseDetail() {
               <span className="eyebrow">More in {course.category}</span>
               <h2>Related programmes</h2>
             </div>
-            <div className="grid g3">
-              {related.map((c, i) => <CourseCard key={c.slug} course={c} delay={i * 60} />)}
-            </div>
+            <Carousel
+              ariaLabel="Related courses"
+              items={related}
+              perView={3}
+              autoplay={5400}
+              renderItem={(c) => <CourseCard course={c} />}
+            />
           </div>
         </section>
       )}

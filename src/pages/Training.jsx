@@ -4,6 +4,8 @@ import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
 import { CourseCard, CTA, StatBar } from '../components/Cards';
 import { courses, courseCategories, commonCourse } from '../data/courses';
+import Icon from '../components/Icon';
+import Carousel from '../components/Carousel';
 
 const stats = [
   { value: '24', label: 'Courses' },
@@ -44,6 +46,22 @@ export default function Training() {
         <div className="container"><StatBar stats={stats} /></div>
       </section>
 
+      <section className="section tight" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Most enrolled</span>
+            <h2>Where most students start</h2>
+          </div>
+          <Carousel
+            ariaLabel="Most enrolled courses"
+            items={[...courses].sort((a, b) => b.students - a.students).slice(0, 8)}
+            perView={3}
+            autoplay={5200}
+            renderItem={(c) => <CourseCard course={c} />}
+          />
+        </div>
+      </section>
+
       <section className="section" style={{ paddingTop: 12 }}>
         <div className="container">
           <div className="filter-bar">
@@ -53,7 +71,7 @@ export default function Training() {
               </button>
               {courseCategories.map((c) => (
                 <button key={c.title} className={`fpill ${cat === c.title ? 'on' : ''}`} onClick={() => setCat(c.title)}>
-                  <span aria-hidden>{c.icon}</span> {c.title}
+                  <Icon name={c.icon} size={20} /> {c.title}
                   <span>{courses.filter((x) => x.category === c.title).length}</span>
                 </button>
               ))}
@@ -87,17 +105,17 @@ export default function Training() {
           </div>
           <div className="grid g4">
             {[
-              { icon: '🧑‍🏫', t: 'Live training', d: 'Online and offline batches with recordings of every session.' },
-              { icon: '🛠️', t: 'Real projects', d: 'Two to four builds you deploy and can show in interviews.' },
-              { icon: '📝', t: 'Assignments', d: 'Weekly tasks reviewed by the trainer, not auto-graded.' },
-              { icon: '🎤', t: 'Mock interviews', d: 'Technical and HR rounds with written feedback.' },
-              { icon: '📄', t: 'Resume & portfolio', d: 'ATS resume, LinkedIn, GitHub and a hosted portfolio site.' },
-              { icon: '📜', t: 'Certificate', d: 'QR-verifiable completion and internship certificates.' },
-              { icon: '💼', t: 'Placement help', d: 'Unlimited interview calls until you are placed.' },
-              { icon: '♾️', t: 'Lifetime access', d: 'Course material and future batch recordings stay with you.' },
+              { icon: 'users', t: 'Live training', d: 'Online and offline batches with recordings of every session.' },
+              { icon: 'wrench', t: 'Real projects', d: 'Two to four builds you deploy and can show in interviews.' },
+              { icon: 'file-text', t: 'Assignments', d: 'Weekly tasks reviewed by the trainer, not auto-graded.' },
+              { icon: 'mic', t: 'Mock interviews', d: 'Technical and HR rounds with written feedback.' },
+              { icon: 'file-text', t: 'Resume & portfolio', d: 'ATS resume, LinkedIn, GitHub and a hosted portfolio site.' },
+              { icon: 'award', t: 'Certificate', d: 'QR-verifiable completion and internship certificates.' },
+              { icon: 'briefcase', t: 'Placement help', d: 'Unlimited interview calls until you are placed.' },
+              { icon: 'infinity', t: 'Lifetime access', d: 'Course material and future batch recordings stay with you.' },
             ].map((x, i) => (
               <Reveal key={x.t} delay={i * 40} className="card">
-                <div className="card-icon" aria-hidden>{x.icon}</div>
+                <div className="card-icon" aria-hidden><Icon name={x.icon} size={24} /></div>
                 <h3>{x.t}</h3>
                 <p className="muted small">{x.d}</p>
               </Reveal>

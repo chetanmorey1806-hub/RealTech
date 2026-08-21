@@ -3,6 +3,7 @@ import Reveal from '../components/Reveal';
 import EnquiryForm from '../components/EnquiryForm';
 import { CTA } from '../components/Cards';
 import { company } from '../data/site';
+import Icon from '../components/Icon';
 
 export default function Contact() {
   return (
@@ -13,8 +14,8 @@ export default function Contact() {
         subtitle="Call, message on WhatsApp, or walk into the Hinjawadi office. Whichever you pick, you end up talking to someone who actually builds or teaches here."
         crumbs={[{ label: 'Contact' }]}
         actions={<>
-          <a className="btn" href={`tel:${company.phone.replace(/\s/g, '')}`}>📞 Call {company.phone}</a>
-          <a className="btn ghost" href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noreferrer noopener">💬 WhatsApp</a>
+          <a className="btn" href={`tel:${company.phone.replace(/\s/g, '')}`}><Icon name="phone" size={15} /> Call {company.phone}</a>
+          <a className="btn ghost" href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noreferrer noopener"><Icon name="message-circle" size={15} /> WhatsApp</a>
         </>}
       />
 
@@ -22,13 +23,13 @@ export default function Contact() {
         <div className="container">
           <div className="grid g4" style={{ marginBottom: 48 }}>
             {[
-              { icon: '📍', t: 'Pune Office', d: <>{company.address.line1}<br />{company.address.line2}</> },
-              { icon: '📞', t: 'Phone', d: <><a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phone}</a><br /><a href={`tel:${company.phone2.replace(/\s/g, '')}`}>{company.phone2}</a></> },
-              { icon: '✉️', t: 'Email', d: <><a href={`mailto:${company.email}`}>{company.email}</a><br /><a href={`mailto:${company.hrEmail}`}>{company.hrEmail}</a></> },
-              { icon: '🕘', t: 'Business Hours', d: company.hours.map(([d, h]) => <span key={d} style={{ display: 'block' }}>{d}: {h}</span>) },
+              { icon: 'map-pin', t: 'Pune Office', d: <>{company.address.line1}<br />{company.address.line2}</> },
+              { icon: 'phone', t: 'Phone', d: <><a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phone}</a><br /><a href={`tel:${company.phone2.replace(/\s/g, '')}`}>{company.phone2}</a></> },
+              { icon: 'mail', t: 'Email', d: <><a href={`mailto:${company.email}`}>{company.email}</a><br /><a href={`mailto:${company.hrEmail}`}>{company.hrEmail}</a></> },
+              { icon: 'clock', t: 'Business Hours', d: company.hours.map(([d, h]) => <span key={d} style={{ display: 'block' }}>{d}: {h}</span>) },
             ].map((c, i) => (
               <Reveal key={c.t} delay={i * 60} className="card">
-                <div className="card-icon" aria-hidden>{c.icon}</div>
+                <div className="card-icon" aria-hidden><Icon name={c.icon} size={24} /></div>
                 <h3>{c.t}</h3>
                 <p className="muted small">{c.d}</p>
               </Reveal>
@@ -66,7 +67,7 @@ export default function Contact() {
                 </ul>
                 <div className="social" style={{ marginTop: 16 }}>
                   {company.social.map((s) => (
-                    <a key={s.label} href={s.url} target="_blank" rel="noreferrer noopener" aria-label={s.label} title={s.label}>{s.icon}</a>
+                    <a key={s.label} href={s.url} target="_blank" rel="noreferrer noopener" aria-label={s.label} title={s.label}><Icon name={s.icon} size={17} /></a>
                   ))}
                 </div>
               </div>

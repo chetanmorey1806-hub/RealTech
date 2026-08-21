@@ -3,14 +3,15 @@ import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
 import { CTA } from '../components/Cards';
 import EnquiryForm from '../components/EnquiryForm';
+import Icon from '../components/Icon';
 
 const offerings = [
-  { icon: '🏢', title: 'Training for Companies', text: 'Team upskilling delivered at your office or online, scheduled around your sprint calendar.', points: ['Batch sizes from 8 to 60', 'On-site in Pune or fully remote', 'Weekday, weekend or half-day formats', 'Progress reports for the reporting manager'] },
-  { icon: '🧵', title: 'Customized Training Programs', text: 'We read your codebase and build the syllabus around it — your patterns, your stack, your problems.', points: ['Pre-training skill assessment', 'Syllabus approved by your tech lead', 'Exercises written against your own repositories', 'Post-training assessment and gap report'] },
-  { icon: '📈', title: 'Employee Upskilling', text: 'Structured tracks that move a team from where it is to where the roadmap needs it to be.', points: ['Legacy to modern stack migrations', 'Cloud and DevOps enablement', 'Testing and code quality practices', 'AI and LLM application development'] },
-  { icon: '🛠️', title: 'Technical Workshops', text: 'One to three day intensive sessions on a single topic, hands-on throughout.', points: ['React performance and architecture', 'Docker and Kubernetes fundamentals', 'Secure coding and OWASP Top 10', 'Prompt engineering and RAG for product teams'] },
-  { icon: '🎓', title: 'College Training', text: 'Campus programmes that make final-year students employable before placement season.', points: ['Placement-oriented technical training', 'Aptitude and communication modules', 'Mock placement drives with real feedback', 'Faculty development programmes'] },
-  { icon: '🏭', title: 'Industrial Training', text: 'The 45-day and 6-month industrial training that engineering curricula require — done properly.', points: ['University-compliant project and report', 'Weekly mentor reviews', 'Certificate and viva preparation', 'Group or individual projects'] },
+  { icon: 'building', title: 'Training for Companies', text: 'Team upskilling delivered at your office or online, scheduled around your sprint calendar.', points: ['Batch sizes from 8 to 60', 'On-site in Pune or fully remote', 'Weekday, weekend or half-day formats', 'Progress reports for the reporting manager'] },
+  { icon: 'workflow', title: 'Customized Training Programs', text: 'We read your codebase and build the syllabus around it — your patterns, your stack, your problems.', points: ['Pre-training skill assessment', 'Syllabus approved by your tech lead', 'Exercises written against your own repositories', 'Post-training assessment and gap report'] },
+  { icon: 'trending-up', title: 'Employee Upskilling', text: 'Structured tracks that move a team from where it is to where the roadmap needs it to be.', points: ['Legacy to modern stack migrations', 'Cloud and DevOps enablement', 'Testing and code quality practices', 'AI and LLM application development'] },
+  { icon: 'wrench', title: 'Technical Workshops', text: 'One to three day intensive sessions on a single topic, hands-on throughout.', points: ['React performance and architecture', 'Docker and Kubernetes fundamentals', 'Secure coding and OWASP Top 10', 'Prompt engineering and RAG for product teams'] },
+  { icon: 'graduation-cap', title: 'College Training', text: 'Campus programmes that make final-year students employable before placement season.', points: ['Placement-oriented technical training', 'Aptitude and communication modules', 'Mock placement drives with real feedback', 'Faculty development programmes'] },
+  { icon: 'container', title: 'Industrial Training', text: 'The 45-day and 6-month industrial training that engineering curricula require — done properly.', points: ['University-compliant project and report', 'Weekly mentor reviews', 'Certificate and viva preparation', 'Group or individual projects'] },
 ];
 
 const clients = ['IT services companies (3)', 'Engineering colleges (6)', 'Manufacturing firms (4)', 'Fintech startups (2)', 'Healthcare providers (2)', 'Government skill programmes (1)'];
@@ -34,7 +35,7 @@ export default function CorporateTraining() {
           <div className="grid g3">
             {offerings.map((o, i) => (
               <Reveal key={o.title} delay={i * 60} className="card">
-                <div className="card-icon" aria-hidden>{o.icon}</div>
+                <div className="card-icon" aria-hidden><Icon name={o.icon} size={24} /></div>
                 <h3>{o.title}</h3>
                 <p className="muted small">{o.text}</p>
                 <ul className="tick-list">{o.points.map((p) => <li key={p}>{p}</li>)}</ul>

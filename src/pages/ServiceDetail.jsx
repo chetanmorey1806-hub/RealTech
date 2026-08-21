@@ -5,6 +5,7 @@ import { CTA } from '../components/Cards';
 import EnquiryForm from '../components/EnquiryForm';
 import { getService, serviceGroups, processSteps } from '../data/services';
 import { projects } from '../data/projects';
+import Icon from '../components/Icon';
 
 export default function ServiceDetail() {
   const { slug } = useParams();
@@ -16,7 +17,7 @@ export default function ServiceDetail() {
   return (
     <>
       <PageHeader
-        eyebrow={`${service.icon} Service`}
+        eyebrow="IT Software Service"
         title={service.title}
         subtitle={service.intro}
         crumbs={[{ label: 'Services', to: '/services' }, { label: service.title }]}
@@ -66,7 +67,7 @@ export default function ServiceDetail() {
                   {serviceGroups.map((s) => (
                     <li key={s.slug}>
                       <Link to={`/services/${s.slug}`} className={s.slug === slug ? 'current' : ''}>
-                        <span aria-hidden>{s.icon}</span> {s.title}
+                        <Icon name={s.icon} size={20} /> {s.title}
                       </Link>
                     </li>
                   ))}

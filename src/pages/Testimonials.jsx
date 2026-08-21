@@ -3,6 +3,7 @@ import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
 import { ReviewCard, CTA, Stars, StatBar } from '../components/Cards';
 import { studentReviews, clientReviews, googleReviews, videoTestimonials, successStories } from '../data/testimonials';
+import Carousel from '../components/Carousel';
 
 const tabs = ['Students', 'Clients', 'Google Reviews', 'Video', 'Success Stories'];
 
@@ -29,6 +30,18 @@ export default function Testimonials() {
 
       <section className="section tight">
         <div className="container"><StatBar stats={stats} /></div>
+      </section>
+
+      <section className="section tight" style={{ paddingTop: 4 }}>
+        <div className="container">
+          <Carousel
+            ariaLabel="Featured reviews"
+            items={[...studentReviews.slice(0, 5), ...clientReviews.slice(0, 3)]}
+            perView={3}
+            autoplay={6000}
+            renderItem={(r) => <ReviewCard r={r} />}
+          />
+        </div>
       </section>
 
       <section className="section" style={{ paddingTop: 20 }}>

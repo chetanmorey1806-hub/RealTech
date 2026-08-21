@@ -4,16 +4,18 @@ import Reveal from '../components/Reveal';
 import { CTA, StatBar } from '../components/Cards';
 import { successStories } from '../data/testimonials';
 import { commonCourse } from '../data/courses';
+import Icon from '../components/Icon';
+import Carousel from '../components/Carousel';
 
 const supports = [
-  { icon: '📄', title: 'Resume Preparation', text: 'A one-page ATS-safe resume built with you in a live session — not a template you fill in later.', points: ['Single column, parser-friendly formatting', 'Project descriptions written in impact language', 'Role-specific versions for each application', 'Reviewed again after every four rejections'] },
-  { icon: '🔗', title: 'LinkedIn Optimization', text: 'The profile recruiters actually search. Headline, about, skills and featured work.', points: ['Keyword-aligned headline and about section', 'Skills ordered for recruiter search', 'Featured section with live project links', 'Connection and outreach message templates'] },
-  { icon: '🐙', title: 'GitHub Profile Setup', text: 'Recruiters open it. We make sure what they find helps you.', points: ['Profile README that explains who you are', 'Four pinned repositories with proper READMEs', 'Commit history cleaned and made meaningful', 'Contribution habits you can sustain'] },
-  { icon: '🌐', title: 'Portfolio Development', text: 'A hosted personal site with your projects, case studies and contact details.', points: ['Custom domain setup and hosting', 'Case studies, not just screenshots', 'Responsive and accessible build', 'Analytics so you know who visited'] },
-  { icon: '🎤', title: 'Mock Interviews', text: 'Weekly, recorded, with written feedback — until the answers stop being vague.', points: ['Technical rounds with a working engineer', 'DSA and problem-solving sessions', 'Recorded playback with timestamped notes', 'Company-specific rounds once shortlisted'] },
-  { icon: '💻', title: 'Technical Interview Prep', text: 'Question banks, coding rounds and system design basics for the role you are targeting.', points: ['Topic-wise question banks with model answers', 'Timed coding round practice', 'Project deep-dive rehearsal', 'System design fundamentals for freshers'] },
-  { icon: '🤝', title: 'HR Interview Prep', text: 'The round people underprepare for and lose offers in.', points: ['Self introduction that is not a resume readout', 'Strength, weakness and gap-year questions', 'Salary negotiation practice', 'Situational and behavioural questions'] },
-  { icon: '💼', title: 'Job Assistance', text: 'Profiles shared with 180+ hiring partners, and interview calls until you are placed.', points: ['Dedicated placement coordinator per batch', 'Unlimited interview calls, no time limit', 'Alumni referrals inside partner companies', 'Post-joining check-in after 3 months'] },
+  { icon: 'file-text', title: 'Resume Preparation', text: 'A one-page ATS-safe resume built with you in a live session — not a template you fill in later.', points: ['Single column, parser-friendly formatting', 'Project descriptions written in impact language', 'Role-specific versions for each application', 'Reviewed again after every four rejections'] },
+  { icon: 'link', title: 'LinkedIn Optimization', text: 'The profile recruiters actually search. Headline, about, skills and featured work.', points: ['Keyword-aligned headline and about section', 'Skills ordered for recruiter search', 'Featured section with live project links', 'Connection and outreach message templates'] },
+  { icon: 'github', title: 'GitHub Profile Setup', text: 'Recruiters open it. We make sure what they find helps you.', points: ['Profile README that explains who you are', 'Four pinned repositories with proper READMEs', 'Commit history cleaned and made meaningful', 'Contribution habits you can sustain'] },
+  { icon: 'globe', title: 'Portfolio Development', text: 'A hosted personal site with your projects, case studies and contact details.', points: ['Custom domain setup and hosting', 'Case studies, not just screenshots', 'Responsive and accessible build', 'Analytics so you know who visited'] },
+  { icon: 'mic', title: 'Mock Interviews', text: 'Weekly, recorded, with written feedback — until the answers stop being vague.', points: ['Technical rounds with a working engineer', 'DSA and problem-solving sessions', 'Recorded playback with timestamped notes', 'Company-specific rounds once shortlisted'] },
+  { icon: 'laptop', title: 'Technical Interview Prep', text: 'Question banks, coding rounds and system design basics for the role you are targeting.', points: ['Topic-wise question banks with model answers', 'Timed coding round practice', 'Project deep-dive rehearsal', 'System design fundamentals for freshers'] },
+  { icon: 'handshake', title: 'HR Interview Prep', text: 'The round people underprepare for and lose offers in.', points: ['Self introduction that is not a resume readout', 'Strength, weakness and gap-year questions', 'Salary negotiation practice', 'Situational and behavioural questions'] },
+  { icon: 'briefcase', title: 'Job Assistance', text: 'Profiles shared with 180+ hiring partners, and interview calls until you are placed.', points: ['Dedicated placement coordinator per batch', 'Unlimited interview calls, no time limit', 'Alumni referrals inside partner companies', 'Post-joining check-in after 3 months'] },
 ];
 
 const stats = [
@@ -52,7 +54,7 @@ export default function Placement() {
           <div className="grid g2">
             {supports.map((s, i) => (
               <Reveal key={s.title} delay={(i % 2) * 70} className="card">
-                <div className="card-icon" aria-hidden>{s.icon}</div>
+                <div className="card-icon" aria-hidden><Icon name={s.icon} size={24} /></div>
                 <h3>{s.title}</h3>
                 <p className="muted small">{s.text}</p>
                 <ul className="tick-list">{s.points.map((p) => <li key={p}>{p}</li>)}</ul>
@@ -69,9 +71,14 @@ export default function Placement() {
             <h2>People who changed careers here</h2>
             <p className="lead">Real names, real timelines, and the honest version of how long it took.</p>
           </div>
-          <div className="grid g2">
-            {successStories.map((s, i) => (
-              <Reveal key={s.name} delay={(i % 2) * 70} className="card story-card">
+          <Carousel
+            ariaLabel="Success stories"
+            items={successStories}
+            perView={2}
+            perViewMd={1}
+            autoplay={7200}
+            renderItem={(s) => (
+              <div className="card story-card">
                 <div className="story-head">
                   <span className="avatar big" aria-hidden>{s.initials}</span>
                   <div>
@@ -85,9 +92,9 @@ export default function Placement() {
                   <span className="chip">{s.duration}</span>
                 </div>
                 <p className="muted small">{s.story}</p>
-              </Reveal>
-            ))}
-          </div>
+              </div>
+            )}
+          />
         </div>
       </section>
 

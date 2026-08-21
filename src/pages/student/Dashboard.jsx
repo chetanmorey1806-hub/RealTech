@@ -4,16 +4,17 @@ import { useAuth } from '../../context/AuthContext';
 import { courses } from '../../data/courses';
 import { KEYS, addToList, getList, formatDate } from '../../lib/storage';
 import './portal.css';
+import Icon from '../../components/Icon';
 
 const nav = [
-  { to: '', label: 'Dashboard', icon: '🏠', end: true },
-  { to: 'courses', label: 'My Courses', icon: '📚' },
-  { to: 'materials', label: 'Learning Materials', icon: '📄' },
-  { to: 'assignments', label: 'Assignments', icon: '📝' },
-  { to: 'projects', label: 'Project Submission', icon: '🚀' },
-  { to: 'attendance', label: 'Attendance', icon: '📅' },
-  { to: 'certificates', label: 'Certificates', icon: '📜' },
-  { to: 'profile', label: 'Profile', icon: '👤' },
+  { to: '', label: 'Dashboard', icon: 'home', end: true },
+  { to: 'courses', label: 'My Courses', icon: 'book-open' },
+  { to: 'materials', label: 'Learning Materials', icon: 'file-text' },
+  { to: 'assignments', label: 'Assignments', icon: 'file-text' },
+  { to: 'projects', label: 'Project Submission', icon: 'rocket' },
+  { to: 'attendance', label: 'Attendance', icon: 'calendar' },
+  { to: 'certificates', label: 'Certificates', icon: 'award' },
+  { to: 'profile', label: 'Profile', icon: 'user' },
 ];
 
 /* The student's enrolled course drives all of the demo content below. */
@@ -39,13 +40,13 @@ export default function StudentDashboard() {
           {nav.map((n) => (
             <NavLink key={n.label} to={n.to} end={n.end}
               className={({ isActive }) => `portal-link ${isActive ? 'on' : ''}`}>
-              <span aria-hidden>{n.icon}</span> {n.label}
+              <Icon name={n.icon} size={20} /> {n.label}
             </NavLink>
           ))}
         </nav>
         <div className="portal-side-foot">
-          <Link to="/" className="portal-link"><span aria-hidden>🌐</span> Main website</Link>
-          <button className="portal-link" onClick={() => { logout(); navigate('/'); }}><span aria-hidden>🚪</span> Log out</button>
+          <Link to="/" className="portal-link"><Icon name="globe" size={18} /> Main website</Link>
+          <button className="portal-link" onClick={() => { logout(); navigate('/'); }}><Icon name="log-out" size={18} /> Log out</button>
         </div>
       </aside>
 
@@ -127,7 +128,7 @@ function MyCourses({ user }) {
       <PortalHead title="My Courses" subtitle="Your enrolled programme and module-by-module progress." />
       <div className="card">
         <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '2.4rem' }} aria-hidden>{course.icon}</span>
+          <span className="card-icon" aria-hidden><Icon name={course.icon} size={26} /></span>
           <div style={{ flex: 1, minWidth: 240 }}>
             <h3 style={{ marginBottom: 4 }}>{course.name}</h3>
             <p className="muted small">{course.tagline}</p>
@@ -329,7 +330,7 @@ function Attendance({ user }) {
         <div className="card stat-card"><span className="muted small">Attendance</span><strong>{pct}%</strong><em>{present} of {sessions.length}</em></div>
         <div className="card stat-card"><span className="muted small">Present</span><strong>{present}</strong><em>sessions</em></div>
         <div className="card stat-card"><span className="muted small">Absent</span><strong>{sessions.length - present}</strong><em>sessions</em></div>
-        <div className="card stat-card"><span className="muted small">Eligibility</span><strong>{pct >= 75 ? '✅' : '⚠️'}</strong><em>{pct >= 75 ? 'On track' : 'Below 75%'}</em></div>
+        <div className="card stat-card"><span className="muted small">Eligibility</span><strong><Icon name={pct >= 75 ? 'check' : 'shield'} size={26} /></strong><em>{pct >= 75 ? 'On track' : 'Below 75%'}</em></div>
       </div>
 
       <div className="progress" style={{ marginTop: 22 }}><div style={{ width: `${pct}%` }} /></div>

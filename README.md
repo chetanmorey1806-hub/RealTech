@@ -43,6 +43,9 @@ placement assistance · certificate · trainer profile · fees · enquiry form.
 
 ## Advanced features
 
+- **Professional icon system** — [Lucide](https://lucide.dev) SVG icons throughout, no emoji. All icons go through one registry ([`src/components/Icon.jsx`](src/components/Icon.jsx)), so content files reference them by name (`icon: 'graduation-cap'`) and the whole set can be swapped in one place. Brand marks (LinkedIn, GitHub, Instagram, Facebook, YouTube, WhatsApp) are hand-drawn SVGs.
+- **Sliders** — a dependency-free [`Carousel`](src/components/Carousel.jsx) with arrows, dots, autoplay, pause-on-hover/focus, touch-swipe and responsive slides-per-view (3 → 2 → 1). Used for featured courses, projects, testimonials, success stories, team and blog posts. A companion `Marquee` powers the seamless trust and technology rails.
+- **Motion** — scroll-reveal with five direction variants, count-up statistics, a typewriter hero headline, a scroll-progress bar in the header, page-transition fades, floating hero badge, drifting glow, button sheen and icon-tile hover states. Every animation is disabled under `prefers-reduced-motion`.
 - **Dark / light mode** — respects `prefers-color-scheme`, toggle persists in `localStorage`
 - **Site-wide search** — press `/` or click the magnifier; indexes courses, services, projects, jobs, internships, blog posts and technologies
 - **Live chat widget** — scripted assistant with quick replies; first message is captured as a lead
@@ -51,8 +54,8 @@ placement assistance · certificate · trainer profile · fees · enquiry form.
 - **Job & internship application system** — with resume upload (type and size validated)
 - **Student login system** — registration, session, and a full student dashboard
 - **Certificate verification** — QR-style number lookup
-- **Fully responsive** — mega-menu on desktop, slide-in drawer on mobile
-- Route-level code splitting, scroll restoration, scroll-reveal animations, SEO meta tags and JSON-LD structured data
+- **Fully responsive** — mega-menu on desktop, slide-in drawer on mobile, no horizontal overflow at any width
+- Route-level code splitting, scroll restoration, SEO meta tags and JSON-LD structured data
 
 ## Demo credentials
 
@@ -77,9 +80,26 @@ copy, courses, projects, jobs or articles. Form submissions, accounts and sessio
 public/logo.svg          brand mark (also in src/assets/)
 src/
   data/                  all site content (courses, services, projects, careers, blog, …)
-  components/            navbar, footer, cards, forms, search, chat widget, reveal
+  components/
+    Icon.jsx             icon registry — every glyph in the site resolves here
+    Carousel.jsx         Carousel + Marquee sliders
+    Reveal.jsx           scroll-reveal, Counter, TypeCycle
+    ScrollProgress.jsx   reading-progress bar
+    Navbar/Footer/Cards/forms/search/chat widget
   context/               theme and auth providers
   lib/storage.js         localStorage helpers
   pages/                 one file per route, plus student/ and admin/ portals
-  styles/global.css      design tokens and shared styles
+  styles/global.css      design tokens, motion utilities, shared styles
 ```
+
+## Changing an icon
+
+Icons are referenced by name in the data files:
+
+```js
+{ slug: 'devops', name: 'DevOps', icon: 'container', … }
+```
+
+To use a different glyph, pick a name from [lucide.dev](https://lucide.dev), add it to the
+`REGISTRY` map in [`src/components/Icon.jsx`](src/components/Icon.jsx), then reference that key.
+An unknown name falls back to a neutral glyph rather than crashing.

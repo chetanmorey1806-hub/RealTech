@@ -2,7 +2,7 @@ export const internships = [
   {
     slug: 'web-development-internship',
     title: 'Web Development Internship',
-    icon: '🌐',
+    icon: 'globe',
     duration: '2 / 3 / 6 months',
     mode: 'Online & Offline (Pune)',
     stipend: 'Performance based',
@@ -15,7 +15,7 @@ export const internships = [
   {
     slug: 'react-internship',
     title: 'React Internship',
-    icon: '⚛️',
+    icon: 'atom',
     duration: '2 / 3 / 6 months',
     mode: 'Online & Offline (Pune)',
     stipend: 'Performance based',
@@ -28,7 +28,7 @@ export const internships = [
   {
     slug: 'full-stack-internship',
     title: 'Full Stack Internship',
-    icon: '🧱',
+    icon: 'blocks',
     duration: '3 / 6 months',
     mode: 'Offline preferred (Pune)',
     stipend: 'Performance based',
@@ -41,7 +41,7 @@ export const internships = [
   {
     slug: 'python-internship',
     title: 'Python Internship',
-    icon: '🐍',
+    icon: 'code-2',
     duration: '2 / 3 months',
     mode: 'Online & Offline (Pune)',
     stipend: 'Performance based',
@@ -54,7 +54,7 @@ export const internships = [
   {
     slug: 'data-analytics-internship',
     title: 'Data Analytics Internship',
-    icon: '📊',
+    icon: 'bar-chart',
     duration: '2 / 3 months',
     mode: 'Online & Offline (Pune)',
     stipend: 'Performance based',
@@ -67,7 +67,7 @@ export const internships = [
   {
     slug: 'ai-ml-internship',
     title: 'AI / ML Internship',
-    icon: '🤖',
+    icon: 'brain',
     duration: '3 / 6 months',
     mode: 'Offline preferred (Pune)',
     stipend: 'Performance based',
@@ -80,7 +80,7 @@ export const internships = [
   {
     slug: 'project-based-internship',
     title: 'Project-Based Internship',
-    icon: '🎯',
+    icon: 'target',
     duration: '45 days / 3 months',
     mode: 'Online & Offline (Pune)',
     stipend: 'Unpaid (certificate + mentorship)',
@@ -93,13 +93,13 @@ export const internships = [
 ];
 
 export const internshipFeatures = [
-  { icon: '📝', title: 'Apply Online', text: 'One short form. Shortlisted candidates get a call within 3 working days.' },
-  { icon: '⏱️', title: 'Flexible Duration', text: '45 days, 2, 3 or 6 months — matched to your college requirement.' },
-  { icon: '🧑‍💻', title: 'Real Tasks', text: 'You work on the sprint board, not on a separate "intern project".' },
-  { icon: '👥', title: 'Assigned Mentor', text: 'A senior engineer reviews your work and meets you weekly.' },
-  { icon: '📜', title: 'Certificate', text: 'Internship certificate plus a letter of recommendation for strong performers.' },
-  { icon: '📈', title: 'Performance Evaluation', text: 'Structured mid-term and final evaluation with written feedback.' },
-  { icon: '💼', title: 'Pre-placement Offers', text: 'Top performers are offered a full-time role at the end.' },
+  { icon: 'file-text', title: 'Apply Online', text: 'One short form. Shortlisted candidates get a call within 3 working days.' },
+  { icon: 'clock', title: 'Flexible Duration', text: '45 days, 2, 3 or 6 months — matched to your college requirement.' },
+  { icon: 'terminal-square', title: 'Real Tasks', text: 'You work on the sprint board, not on a separate "intern project".' },
+  { icon: 'users', title: 'Assigned Mentor', text: 'A senior engineer reviews your work and meets you weekly.' },
+  { icon: 'award', title: 'Certificate', text: 'Internship certificate plus a letter of recommendation for strong performers.' },
+  { icon: 'trending-up', title: 'Performance Evaluation', text: 'Structured mid-term and final evaluation with written feedback.' },
+  { icon: 'briefcase', title: 'Pre-placement Offers', text: 'Top performers are offered a full-time role at the end.' },
 ];
 
 export const jobs = [
@@ -218,12 +218,12 @@ export const jobs = [
 ];
 
 export const perks = [
-  { icon: '📚', title: 'Learning budget', text: 'Free access to every course we run, plus a yearly certification budget.' },
-  { icon: '🏥', title: 'Health cover', text: 'Medical insurance for you and your immediate family.' },
-  { icon: '🏡', title: 'Hybrid working', text: 'Two days from home on most engineering roles.' },
-  { icon: '📈', title: 'Real growth', text: 'Six-monthly reviews with a written, transparent progression path.' },
-  { icon: '🎤', title: 'Teach and speak', text: 'Paid time to run workshops and train our student batches.' },
-  { icon: '🎉', title: 'Small team energy', text: 'Quarterly outings, hackdays and a team that actually knows each other.' },
+  { icon: 'book-open', title: 'Learning budget', text: 'Free access to every course we run, plus a yearly certification budget.' },
+  { icon: 'heart-pulse', title: 'Health cover', text: 'Medical insurance for you and your immediate family.' },
+  { icon: 'home', title: 'Hybrid working', text: 'Two days from home on most engineering roles.' },
+  { icon: 'trending-up', title: 'Real growth', text: 'Six-monthly reviews with a written, transparent progression path.' },
+  { icon: 'mic', title: 'Teach and speak', text: 'Paid time to run workshops and train our student batches.' },
+  { icon: 'sparkles', title: 'Small team energy', text: 'Quarterly outings, hackdays and a team that actually knows each other.' },
 ];
 
 export const getJob = (slug) => jobs.find((j) => j.slug === slug);

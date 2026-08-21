@@ -1,7 +1,7 @@
 export const techGroups = [
   {
     title: 'Frontend',
-    icon: '🖥️',
+    icon: 'monitor',
     text: 'The layer your users actually touch — built accessible, responsive and fast.',
     items: [
       { name: 'HTML', note: 'Semantic, accessible markup' },
@@ -16,7 +16,7 @@ export const techGroups = [
   },
   {
     title: 'Backend',
-    icon: '⚙️',
+    icon: 'server',
     text: 'APIs and business logic designed for load, security and clean maintenance.',
     items: [
       { name: 'Node.js', note: 'Event-driven services' },
@@ -33,7 +33,7 @@ export const techGroups = [
   },
   {
     title: 'Database',
-    icon: '🗄️',
+    icon: 'database',
     text: 'Schemas designed for the reports you will need two years from now.',
     items: [
       { name: 'MySQL', note: 'Relational, transactional' },
@@ -44,7 +44,7 @@ export const techGroups = [
   },
   {
     title: 'Other Technologies',
-    icon: '🚀',
+    icon: 'rocket',
     text: 'The tooling that keeps releases safe, repeatable and observable.',
     items: [
       { name: 'Git & GitHub', note: 'Branching, PR reviews' },

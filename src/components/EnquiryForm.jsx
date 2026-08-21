@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { KEYS, addToList } from '../lib/storage';
 import { courses } from '../data/courses';
 import { serviceGroups } from '../data/services';
+import Icon from './Icon';
 
 const blank = { name: '', email: '', phone: '', city: 'Pune', interest: '', mode: 'Online', message: '' };
 
@@ -46,7 +47,7 @@ export default function EnquiryForm({ variant = 'general', preset = '', title, c
   if (sent) {
     return (
       <div className="card" style={{ textAlign: 'center' }}>
-        <div style={{ fontSize: '2.6rem', lineHeight: 1 }}>✅</div>
+        <div className="success-pop" aria-hidden><Icon name="check" size={40} /></div>
         <h3 style={{ marginTop: 12 }}>Thank you, {form.name.split(' ')[0]}!</h3>
         <p className="muted">
           Your enquiry has been recorded. A counsellor will call you on {form.phone} within one working day.

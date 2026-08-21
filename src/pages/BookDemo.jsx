@@ -3,6 +3,7 @@ import Reveal from '../components/Reveal';
 import EnquiryForm from '../components/EnquiryForm';
 import { CTA } from '../components/Cards';
 import { commonCourse } from '../data/courses';
+import Icon from '../components/Icon';
 
 export default function BookDemo() {
   return (
@@ -57,12 +58,12 @@ export default function BookDemo() {
           <div className="grid g4">
             {[
               { icon: '🆓', t: 'Completely free', d: 'No fee, no card details, no commitment of any kind.' },
-              { icon: '🎥', t: 'A real session', d: 'You join a running batch, not a demo built for visitors.' },
-              { icon: '🗣️', t: 'Meet the trainer', d: 'The person who would actually teach your batch takes the class.' },
-              { icon: '👥', t: 'Talk to students', d: 'Ask current students what the course is really like, without us in the room.' },
+              { icon: 'video', t: 'A real session', d: 'You join a running batch, not a demo built for visitors.' },
+              { icon: '️', t: 'Meet the trainer', d: 'The person who would actually teach your batch takes the class.' },
+              { icon: 'users', t: 'Talk to students', d: 'Ask current students what the course is really like, without us in the room.' },
             ].map((x, i) => (
               <Reveal key={x.t} delay={i * 60} className="card">
-                <div className="card-icon" aria-hidden>{x.icon}</div>
+                <div className="card-icon" aria-hidden><Icon name={x.icon} size={24} /></div>
                 <h3>{x.t}</h3>
                 <p className="muted small">{x.d}</p>
               </Reveal>

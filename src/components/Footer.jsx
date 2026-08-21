@@ -4,6 +4,7 @@ import { company } from '../data/site';
 import { serviceGroups } from '../data/services';
 import { courses } from '../data/courses';
 import './footer.css';
+import Icon from './Icon';
 
 const topCourses = ['full-stack-web-development', 'mern-stack-development', 'data-analytics', 'python-programming', 'java-programming', 'software-testing', 'ui-ux-design-course', 'generative-ai'];
 
@@ -24,7 +25,7 @@ export default function Footer() {
           <div className="social">
             {company.social.map((s) => (
               <a key={s.label} href={s.url} target="_blank" rel="noreferrer noopener" aria-label={s.label} title={s.label}>
-                {s.icon}
+                <Icon name={s.icon} size={17} />
               </a>
             ))}
           </div>
@@ -71,9 +72,9 @@ export default function Footer() {
             {company.address.line1}<br />{company.address.line2}
           </address>
           <ul className="contact-list">
-            <li><a href={`tel:${company.phone.replace(/\s/g, '')}`}>📞 {company.phone}</a></li>
-            <li><a href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noreferrer noopener">💬 WhatsApp</a></li>
-            <li><a href={`mailto:${company.email}`}>✉️ {company.email}</a></li>
+            <li><a href={`tel:${company.phone.replace(/\s/g, '')}`}><Icon name="phone" size={15} /> {company.phone}</a></li>
+            <li><a href={`https://wa.me/${company.whatsapp}`} target="_blank" rel="noreferrer noopener"><Icon name="message-circle" size={15} /> WhatsApp</a></li>
+            <li><a href={`mailto:${company.email}`}><Icon name="mail" size={15} /> {company.email}</a></li>
           </ul>
           <Link to="/book-demo" className="btn sm" style={{ marginTop: 10 }}>Book a Free Demo</Link>
         </div>

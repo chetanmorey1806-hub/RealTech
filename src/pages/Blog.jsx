@@ -5,6 +5,7 @@ import Reveal from '../components/Reveal';
 import { CTA } from '../components/Cards';
 import { posts, blogCategories } from '../data/blog';
 import { formatDate } from '../lib/storage';
+import Carousel from '../components/Carousel';
 
 export default function Blog() {
   const [cat, setCat] = useState('All');
@@ -29,7 +30,33 @@ export default function Blog() {
         crumbs={[{ label: 'Blog' }]}
       />
 
-      <section className="section">
+      <section className="section tight">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Latest</span>
+            <h2>Fresh from the team</h2>
+          </div>
+          <Carousel
+            ariaLabel="Latest articles"
+            items={posts.slice(0, 6)}
+            perView={3}
+            autoplay={6200}
+            renderItem={(p) => (
+              <Link to={`/blog/${p.slug}`} className="card hoverable post-card slide-post">
+                <div className="post-thumb" style={{ '--accent': p.accent }}><span aria-hidden>{p.category.charAt(0)}</span></div>
+                <div className="slide-post-body">
+                  <span className="chip">{p.category}</span>
+                  <h3>{p.title}</h3>
+                  <p className="muted small">{p.excerpt}</p>
+                  <p className="muted" style={{ fontSize: '.78rem', margin: 0 }}>{p.author} · {formatDate(p.date)} · {p.read}</p>
+                </div>
+              </Link>
+            )}
+          />
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 12 }}>
         <div className="container">
           <div className="filter-bar">
             <div className="filter-pills">

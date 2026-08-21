@@ -7,6 +7,7 @@ import { posts } from '../data/blog';
 import { jobs, internships } from '../data/careers';
 import { allTech } from '../data/technologies';
 import './search.css';
+import Icon from './Icon';
 
 const buildIndex = () => [
   ...courses.map((c) => ({ label: c.name, kind: 'Course', to: `/training/${c.slug}`, extra: `${c.duration} · ${c.fee}`, keywords: `${c.category} ${c.tagline} ${c.careers.join(' ')}` })),
@@ -70,7 +71,7 @@ export default function SearchOverlay({ open, onClose }) {
     <div className="search-scrim" onClick={onClose} role="dialog" aria-modal="true" aria-label="Site search">
       <div className="search-box" onClick={(e) => e.stopPropagation()}>
         <div className="search-input-row">
-          <span aria-hidden>🔍</span>
+          <Icon name="search" size={19} className="muted" />
           <input
             ref={inputRef}
             className="search-input"
@@ -80,7 +81,7 @@ export default function SearchOverlay({ open, onClose }) {
             onKeyDown={onKeyDown}
             aria-label="Search"
           />
-          <button className="icon-btn" onClick={onClose} aria-label="Close search">✕</button>
+          <button className="icon-btn" onClick={onClose} aria-label="Close search"><Icon name="x" size={17} /></button>
         </div>
 
         {q && results.length === 0 && (
