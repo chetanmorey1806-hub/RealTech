@@ -1,0 +1,32 @@
+.floats{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;flex-direction:column;gap:10px}
+.float-btn{
+  width:52px;height:52px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;
+  font-size:1.25rem;color:#fff;box-shadow:0 8px 22px -6px rgba(0,0,0,.35);transition:.18s;
+}
+.float-btn:hover{transform:translateY(-3px) scale(1.05)}
+.float-btn.wa{background:#25d366}
+.float-btn.chat{background:var(--brand)}
+.float-btn.demo{background:#2563eb;font-size:1.15rem}
+.float-btn.top{background:var(--ink);color:var(--bg);font-size:1.1rem;width:44px;height:44px;margin-left:4px}
+
+.chat-panel{
+  position:fixed;right:18px;bottom:86px;width:min(360px,calc(100vw - 36px));height:min(520px,72vh);
+  background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow-lg);
+  z-index:95;display:flex;flex-direction:column;overflow:hidden;animation:chatIn .18s ease-out;
+}
+@keyframes chatIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.chat-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.chat-head strong{display:block;font-family:var(--head);font-size:.92rem}
+.chat-head .icon-btn{margin-left:auto;width:32px;height:32px}
+.chat-avatar{width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem;font-family:var(--head)}
+.chat-status{font-size:.72rem;color:#16a34a}
+.chat-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.bubble{max-width:85%;padding:.62rem .85rem;border-radius:14px;font-size:.88rem;line-height:1.5}
+.bubble.bot{background:var(--bg-2);border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.bubble.user{background:var(--brand);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.chat-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chat-quick .chip{cursor:pointer;font-size:.74rem}
+.chat-quick .chip:hover{border-color:var(--brand);color:var(--brand)}
+.chat-foot{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.chat-foot .input{padding:.55rem .75rem;font-size:.88rem}
+@media (max-width:640px){.floats{right:12px;bottom:12px}.float-btn{width:48px;height:48px}}

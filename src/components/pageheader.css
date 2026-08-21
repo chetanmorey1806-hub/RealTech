@@ -1,0 +1,10 @@
+.page-head{position:relative;background:var(--bg-2);border-bottom:1px solid var(--line);overflow:hidden}
+.page-head-glow{
+  position:absolute;top:-160px;right:-120px;width:460px;height:460px;border-radius:50%;
+  background:radial-gradient(circle,rgba(225,89,44,.22),transparent 68%);pointer-events:none;
+}
+.page-head-in{position:relative;padding:56px 20px 60px;max-width:900px}
+.page-head h1{margin-bottom:.4rem}
+.crumbs{font-size:.82rem;color:var(--muted);margin-bottom:18px}
+.crumbs a:hover{color:var(--brand)}
+.crumbs .sep{margin:0 .45rem;opacity:.5}

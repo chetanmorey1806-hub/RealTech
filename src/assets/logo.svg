@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="Real-Tech logo">
+  <title>Real-Tech</title>
+  <rect width="640" height="640" fill="#ffffff"/>
+  <g fill="none" stroke="#E1592C" stroke-linecap="round" stroke-linejoin="round">
+    <!-- long descending stem of the script R -->
+    <path d="M118 208 C 150 300, 168 400, 172 552 C 173 566, 165 570, 158 560 C 140 534, 132 500, 128 470"
+          stroke-width="30"/>
+    <!-- bowl / loop of the R -->
+    <path d="M118 208 C 128 158, 190 146, 224 178 C 258 210, 236 258, 190 276 C 144 294, 92 296, 56 306
+             C 40 310, 40 322, 56 326 C 120 342, 200 356, 252 390 C 278 408, 274 422, 250 428"
+          stroke-width="30"/>
+    <!-- leg sweeping to the right -->
+    <path d="M150 330 C 196 372, 232 404, 268 424" stroke-width="24"/>
+  </g>
+  <text x="150" y="498" font-family="Georgia, 'Times New Roman', serif" font-size="66"
+        font-weight="700" letter-spacing="10" fill="#1a1a1a">REAL-TECH</text>
+</svg>
